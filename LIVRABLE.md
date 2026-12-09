@@ -41,3 +41,37 @@ Les sauvegardes de nuit sont `portail : OK (00:50)`, `connexion : OK (01:07)` et
 
 Décision : GO la livraison du contrôle. La nuit du 9 décembre 2026 est `GO` pour la production, avec la restauration réussie de l'identifiant `INS-20261209-001`. Les trois comportements attendus (GO, STOP sans preuve, STOP en échec) sont obtenus avec les codes 0, 1 et 1.
 
+## Partie 2 · Reprise de notre fonctionnalité
+
+- https://github.com/evzs/A3-S4-inscriptions-tp
+3eb1040b3a88267398974c395a8f83ce35e3cc95
+- https://github.com/evzs/A3-S4-inscriptions-tp/tree/incident
+
+### Q4 · Hypothèse et reproduction
+
+Nous supposons que le rapport annonce GO parce que le contrôle retient la restauration réussie en recette à 03:25, au lieu de celle échouée en production à 03:00, pour le même identifiant INS-20261209-001. Le contrôle pourrait donc sélectionner une preuve sans filtrer correctement l’environnement. Pour vérifier cette hypothèse, nous rejouerons le journal du ticket sur la version du matin en demandant l’environnement production
+- Commande et résultat réellement observé sur la version du matin
+
+### Q5 · Changement repris
+
+- SHA du commit du matin concerné
+- Diff ou explication précise du changement
+- Pour chaque membre : changement réalisé et SHA de ses commits de reprise, si disponibles
+
+### Q6 · Décision pour l’équipe de garde
+
+- Résultat du ticket et du témoin sain
+- Décision et preuve manquante, le cas échéant
+
+Pour chaque membre, signer une observation, identifier la révision examinée, expliquer son effet sur la décision et proposer la prochaine vérification.
+
+## Vérification finale
+
+- [ ] Notre dépôt GitHub et ses branches s’ouvrent sans connexion.
+- [ ] LIVRABLE.md est sur main avec les deux parties et les six réponses.
+- [ ] Les SHA, la pull request et les résultats cités sont consultables.
+- [ ] La branche du matin pointe toujours sur le SHA figé à 11 h 50.
+- [ ] Le dépôt contient seulement des données fictives et des preuves du TP.
+- [ ] J’ai envoyé le lien avant 12 h 50 et conservé la référence du formulaire.
+
+
