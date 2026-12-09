@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
 set -u
 
-if [[ $# -ne 3 ]]; then
-    printf 'Usage : bash %s INVENTAIRE JOURNAL ENVIRONNEMENT\n' "$0" >&2
+if [[ $# -ne 3 && $# -ne 4 ]]; then
+    printf 'Usage : bash %s INVENTAIRE JOURNAL ENVIRONNEMENT [JOURNAL_RESTAURATIONS]\n' "$0" >&2
     exit 2
 fi
 
 inventaire=$1
 journal=$2
 environnement=$3
+restaurations=${4:-}
 if [[ ! -r "$inventaire" || ! -r "$journal" ]]; then
     printf 'Inventaire ou journal illisible.\n' >&2
+    exit 2
+fi
+
+if [[ -n "$restaurations" && ! -r "$restaurations" ]]; then
+    printf 'Journal des restaurations illisible.\n' >&2
     exit 2
 fi
 
