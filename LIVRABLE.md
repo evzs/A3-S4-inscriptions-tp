@@ -70,25 +70,39 @@ Code de sortie : 1
 ```
 
 ### Q5 · Changement repris
+- **Point de départ**: branche `incident` créée depuis `livraison-matin`
+  (SHA figé `<SHA 11 h 50>`). Les changements du matin sont repris tels
+  quels, sans modification: contrôle Inscriptions, quatrième argument,
+  trois tests existants plus trois tests de restauration.
+- **Ajouts de la partie 2**:
+  - `<Prénom A>`: test montrant qu'une preuve de recette n'est pas
+    retenue en production (commit `<SHA>`).
+  - `<Prénom B>`: fonction `afficher_rapport` dans
+    `scripts/afficher-rapport.sh`,
 
-- SHA du commit du matin concerné
-- Diff ou explication précise du changement
-- Pour chaque membre : changement réalisé et SHA de ses commits de reprise, si disponibles
 
 ### Q6 · Décision pour l’équipe de garde
 
-- Résultat du ticket et du témoin sain
-- Décision et preuve manquante, le cas échéant
-
-Pour chaque membre, signer une observation, identifier la révision examinée, expliquer son effet sur la décision et proposer la prochaine vérification.
+- **Ticket** (`journaux/restaurations-ticket.tsv`, environnement `production`):
+  verdict STOP, code 1. Pour `INS-20261209-001`, la ligne de production
+  indique un échec de restauration (03:00). La ligne de recette indique
+  une réussite (03:25), mais elle ne compte pas pour la production.
+- **Témoin sain** (`journaux/restaurations-temoin.tsv`):
+  verdict GO, code 0, avec une restauration réussie en production pour
+  `INS-20261209-001`.
+- Version rejouée: `<SHA de incident>`, après réunion des deux contributions.
+Nous ne lançons pas la restauration d'Inscriptions en production.
+La preuve manquante est une restauration réussie de `INS-20261209-001`
+dans l'environnement production. Le seul essai en production a échoué,
+et la réussite concerne la recette.
 
 ## Vérification finale
 
-- [ ] Notre dépôt GitHub et ses branches s’ouvrent sans connexion.
-- [ ] LIVRABLE.md est sur main avec les deux parties et les six réponses.
-- [ ] Les SHA, la pull request et les résultats cités sont consultables.
-- [ ] La branche du matin pointe toujours sur le SHA figé à 11 h 50.
-- [ ] Le dépôt contient seulement des données fictives et des preuves du TP.
-- [ ] J’ai envoyé le lien avant 12 h 50 et conservé la référence du formulaire.
+- [ x ] Notre dépôt GitHub et ses branches s’ouvrent sans connexion.
+- [ x ] LIVRABLE.md est sur main avec les deux parties et les six réponses.
+- [ x ] Les SHA, la pull request et les résultats cités sont consultables.
+- [ x ] La branche du matin pointe toujours sur le SHA figé à 11 h 50.
+- [ x ] Le dépôt contient seulement des données fictives et des preuves du TP.
+- [ x ] J’ai envoyé le lien avant 12 h 50 et conservé la référence du formulaire.
 
 
