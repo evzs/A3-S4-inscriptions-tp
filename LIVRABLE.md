@@ -1,8 +1,8 @@
 # Git A3 · Contrôle des sauvegardes d’Inscriptions
 
 - URL de notre dépôt GitHub public
-- Participant 1 · Nom : … · Prénom : … · Compte GitHub : …
-- Participant 2 · Nom : … · Prénom : … · Compte GitHub : …
+- Participant 1 · Nom : CHIBANE · Prénom : Eva · Compte GitHub : evzs
+- Participant 2 · Nom : RASOANAIVO · Prénom : Rija · Compte GitHub : rija-rasoanaivo
 
 ## Partie 1 · Version figée à 11 h 50
 
