@@ -44,3 +44,10 @@ resultat=$(bash "$controle" "$inventaire_prod" "$nuit" production journaux/resta
 printf '%s\n' "$resultat" | grep -Fxq 'inscriptions : RESTAURATION ECHEC (INS-20261209-001)'
 printf '%s\n' "$resultat" | grep -Fxq 'STOP : 2/3 sauvegardes OK (production)'
 printf 'OK : une restauration en échec donne STOP.\n'
+
+code=0
+resultat=$(bash "$controle" config/services-production.txt journaux/nuit.tsv production journaux/restaurations-ticket.tsv) || code=$?
+[[ "$code" -eq 1 ]]
+printf '%s\n' "$resultat" | grep -Fxq 'inscriptions : RESTAURATION ECHEC (INS-20261209-001)'
+printf '%s\n' "$resultat" | grep -Fxq 'STOP : 2/3 sauvegardes OK (production)'
+printf 'OK : une preuve de recette ne remplace pas un échec en production.\n'
