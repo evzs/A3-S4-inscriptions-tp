@@ -52,6 +52,23 @@ Décision : GO la livraison du contrôle. La nuit du 9 décembre 2026 est `GO` p
 Nous supposons que le rapport annonce GO parce que le contrôle retient la restauration réussie en recette à 03:25, au lieu de celle échouée en production à 03:00, pour le même identifiant INS-20261209-001. Le contrôle pourrait donc sélectionner une preuve sans filtrer correctement l’environnement. Pour vérifier cette hypothèse, nous rejouerons le journal du ticket sur la version du matin en demandant l’environnement production
 - Commande et résultat réellement observé sur la version du matin
 
+Révision du matin testée : `3eb1040b3a88267398974c395a8f83ce35e3cc95`
+
+Commande exécutée :
+```bash
+bash scripts/verifier-sauvegardes.sh config/services-production.txt journaux/nuit.tsv production journaux/restaurations-ticket.tsv
+```
+
+Résultat réellement observé :
+```text
+portail : OK (00:50)
+connexion : OK (01:07)
+inscriptions : OK (01:15)
+inscriptions : RESTAURATION ECHEC (INS-20261209-001)
+STOP : 2/3 sauvegardes OK (production)
+Code de sortie : 1
+```
+
 ### Q5 · Changement repris
 
 - SHA du commit du matin concerné
